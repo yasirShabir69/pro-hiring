@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  @apply bg-white text-muted antialiased;
+  font-feature-settings: 'ss01';
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@layer components {
+  .container-tight {
+    @apply container max-w-[1160px];
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-[15px] font-semibold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2;
+  }
+  .btn-primary {
+    @apply btn bg-navy-800 text-white shadow-btn hover:bg-navy-700;
+  }
+  .btn-light {
+    @apply btn border border-white/25 bg-white/5 text-white hover:bg-white/10;
+  }
+  .btn-outline {
+    @apply btn border border-line bg-white text-ink hover:border-navy-300 hover:bg-navy-50;
+  }
+
+  /* Cards */
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-card;
+  }
+
+  /* Icon tile */
+  .tile {
+    @apply grid h-11 w-11 place-items-center rounded-xl bg-navy-50 text-navy-800;
+  }
+  .tile-dark {
+    @apply grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-white;
+  }
+
+  /* Micro label */
+  .label {
+    @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.08em] text-muted;
+  }
+
+  /* Form field */
+  .field {
+    @apply w-full rounded-xl border border-line bg-canvas px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-navy-300 focus:border-navy-400 focus:bg-white;
+  }
+
+  .section {
+    @apply py-16 sm:py-20;
+  }
+}
+
+/* Subtle dot pattern for the navy hero */
+.dotted {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
